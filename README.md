@@ -1,54 +1,72 @@
 # lvm-explorer
 
+[![CI](https://github.com/vpoluyaktov/lvm-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/vpoluyaktov/lvm-explorer/actions/workflows/ci.yml)
+
 **A disk on your server is filling up, and you want to see which layer is out of space.**
 
 lvm-explorer is a terminal storage and LVM explorer for headless Linux servers. It shows
-the whole stack in one tree (disks, partitions, RAID, LUKS, LVM, filesystems, mounts),
-with size and usage bars at every layer. A hobby project.
+the whole stack in one tree, from disk to mount point, with size and usage bars at every
+layer, and it can grow, snapshot and remove logical volumes. A hobby project.
 
-```
- DEMO: READ-WRITE  1 critical, 2 warnings
-╔══════════════════════════  Storage  ═══════════════════════════╗┌───────────────  Details  ────────────────┐
-║ sdb disk                                  40.0G ██████░░░░  63▲║│ md1                                     ▲│
-║ ├─sdb1 vfat                                512M               ▓║│ RAID array                              ▓│
-║ ├─sdb2 ext4 /srv/recovery                  1.0G █░░░░░░░░░   0▓║│  Path: /dev/md1                         ▓│
-║ └─sdb3 PV                                 24.0G ████████░░  75▓║│  Size: 20.0G                            ▓│
-║   └─system VG                             24.0G ████████░░  75▓║│ RAID degraded, 2 of 3 members in sync,  ▓│
-║     ├─logs xfs /var/log/app                4.0G █░░░░░░░░░   2▓║│ failed: sdg                             ▓│
-║     ├─root ext4 /srv/apps                 12.0G ████░░░░░░  44▓║│                                         ▓│
-║     └─swap swap                            2.0G █░░░░░░░░░   0░║│  Allocated to volumes: 14.3G of 20.0G   ▓│
-║ sdc disk                                   8.0G               ░║│  ███████████████████████░░░░░░░░░ 71%   ▓│
-║ └─md0 raid1                                8.0G               ░║│                                         ░│
-║   └─secure LUKS ext4 /srv/secure           8.0G ███░░░░░░░  26░║│ RAID                                    ░│
-║ sdd disk                                   8.0G               ░║│  Level: raid5                           ░│
-║ └─^ md0                                                       ░║│  State: active                          ░│
-║ sde disk                                  10.0G               ░║│  Members in sync: 2 of 3 [UU_]          ░│
-║!└─md1 raid5 PV                            20.0G ███████░░░  71░║│  Working: sdf sde                       ░│
-║   └─data VG                               20.0G ███████░░░  71▼║│  Failed: sdg                            ▼│
-╚════════════════════════════════════════════════════════════════╝└──────────────────────────────────────────┘
-┌──────────────────────────────────────────────  Warnings (8)  ──────────────────────────────────────────────┐
-│ CRITICAL md1: RAID degraded, 2 of 3 members in sync, failed: sdg                                          ▲│
-│ WARNING  db-snap: snapshot 84% full; it is lost when it fills                                             ▓│
-│ WARNING  media: filesystem 94% full (/srv/media)                                                          ▓│
-│ note     data: 5.7G not allocated to any volume                                                           ▓│
-└────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-1Help    2        3        4        5Scan    6        7        8        9Menu    10Quit   11       12
-```
+- Turbo Vision style interface with menus, F-keys, dialogs and mouse support
+- Works over SSH, ships as one static binary (amd64, arm64)
+- Read-only as a regular user; changing volumes needs root
 
-<sub>`lvm-explorer --demo`. In a terminal the bars are coloured.</sub>
+![The storage tree with usage bars, the details of a degraded RAID array and the list of warnings](docs/screenshots/main.png)
+
+*A degraded RAID array: marked in the tree, explained on the right, listed below.*
 
 ## What it shows
 
-- One tree from disk to mount point. A RAID array or volume group that spans several
-  disks appears in full under the first; the others show `^ name`, and Enter goes there.
-- A usage bar on every layer that has one. Green, yellow and red mean space that can run
-  out (filesystem, thin pool, snapshot, swap). Cyan means allocated or partitioned.
-- A details pane with space maps of disks and volume groups.
-- Warnings, each leading to its device: degraded or inactive RAID; filesystem, thin pool
-  (data or metadata) or snapshot at 80% (critical at 95%); missing physical volumes;
-  unallocated and unpartitioned space, empty disks, unmounted filesystems.
+Disks, partitions, RAID, LUKS, LVM, filesystems and mounts in one tree. A RAID array or
+volume group that spans several disks appears in full under the first; the others show
+`^ name`, and Enter goes there.
 
-## Changing volumes
+Green, yellow and red bars mean space that can run out: filesystems, thin pools, snapshots
+and swap. Cyan means allocated or partitioned.
+
+### Where the space went
+
+![The space map of a volume group, with a legend naming each volume and the free space](docs/screenshots/volume-group.png)
+
+### How full a thin pool really is
+
+Data and metadata separately, and whether its volumes promise more than it has.
+
+![A thin pool with its data and metadata bars and an overcommit note](docs/screenshots/thin-pool.png)
+
+### What needs attention
+
+The warnings panel lists degraded or inactive RAID; filesystems, thin pools and snapshots
+at 80% (critical at 95%); missing physical volumes; unallocated and unpartitioned space,
+empty disks and unmounted filesystems. Enter on a warning goes to the device.
+
+## What it changes
+
+### Every command, before it runs
+
+![A confirmation showing the exact lvextend command, its effect and a warning about the degraded array](docs/screenshots/extend.png)
+
+### Destroying data takes typing the name
+
+![A confirmation to remove a volume, asking for its name to be typed](docs/screenshots/remove.png)
+
+### Unsafe changes are refused
+
+![A dialog refusing to shrink an XFS volume](docs/screenshots/refused.png)
+
+## Without sudo
+
+Disks, partitions, RAID, LUKS, mounts, filesystem usage and the names of active volumes
+are visible. Volume group and physical volume free space, thin pool and snapshot usage,
+inactive volumes and drive health need root; the screen says so where they are missing.
+
+![The same machine seen by a regular user: missing figures are marked sudo](docs/screenshots/read-only.png)
+
+<sub>The screenshots use the made-up data of `--demo`. `python3 -I docs/screenshots.py`
+regenerates them.</sub>
+
+## Managing volumes
 
 Root only: a regular user gets no way to change anything. Select a volume, volume group or
 thin pool and press F7.
@@ -117,12 +135,6 @@ The second row of the screen always shows the mode.
 | F10, Ctrl+C | Quit |
 
 The screen refreshes every 5 seconds.
-
-## Without sudo
-
-Disks, partitions, RAID, LUKS, mounts, filesystem usage and the names of active volumes
-are visible. Volume group and physical volume free space, thin pool and snapshot usage,
-inactive volumes and drive health need root; the screen says so where they are missing.
 
 ## Requirements
 
