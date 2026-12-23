@@ -182,3 +182,8 @@ sh test/vm/lab.sh up && LVM_EXPLORER_VM=1 ./manage.test -test.run VM -test.v
 
  See [ARCHITECTURE.md](ARCHITECTURE.md) for the layout and
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for licences.
+
+## License
+
+[MIT](LICENSE). Compiled-in libraries keep their own licenses, listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
