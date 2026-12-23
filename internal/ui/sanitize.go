@@ -1,0 +1,16 @@
+package ui
+
+import (
+	"strings"
+
+	"github.com/vpoluyaktov/lvm-explorer/internal/model"
+)
+
+// sanitize makes one line of untrusted device strings safe to draw.
+func sanitize(s string) string { return model.Clean(s) }
+
+// sanitizeKeepingIndent is sanitize for text whose leading blanks matter.
+func sanitizeKeepingIndent(s string) string {
+	trimmed := strings.TrimLeft(s, " \t")
+	return strings.Repeat(" ", len(s)-len(trimmed)) + sanitize(trimmed)
+}

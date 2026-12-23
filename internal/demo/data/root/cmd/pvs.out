@@ -1,0 +1,10 @@
+  {
+      "report": [
+          {
+              "pv": [
+                  {"pv_name":"/dev/sdb3", "vg_name":"system", "pv_size":"25765609472", "pv_free":"6438256640", "pv_missing":""},
+                  {"pv_name":"/dev/md1", "vg_name":"data", "pv_size":"21453864960", "pv_free":"6144655360", "pv_missing":""}
+              ]
+          }
+      ]
+  }

@@ -1,0 +1,1606 @@
+{
+ "blockdevices": [
+  {
+   "name": "sdb",
+   "kname": "sdb",
+   "path": "/dev/sdb",
+   "type": "disk",
+   "size": 42949672960,
+   "fstype": null,
+   "label": null,
+   "uuid": null,
+   "mountpoints": [
+    null
+   ],
+   "model": "Demo SSD 40GB",
+   "serial": "DEMO-SDB",
+   "tran": "sata",
+   "rota": false,
+   "rm": false,
+   "ro": false,
+   "pttype": "gpt",
+   "children": [
+    {
+     "name": "sdb1",
+     "kname": "sdb1",
+     "path": "/dev/sdb1",
+     "type": "part",
+     "size": 536870912,
+     "fstype": "vfat",
+     "label": "EFI",
+     "uuid": "E76A-E7FF",
+     "mountpoints": [
+      null
+     ],
+     "model": null,
+     "serial": null,
+     "tran": null,
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": "gpt"
+    },
+    {
+     "name": "sdb2",
+     "kname": "sdb2",
+     "path": "/dev/sdb2",
+     "type": "part",
+     "size": 1073741824,
+     "fstype": "ext4",
+     "label": "boot",
+     "uuid": "ad8b2063-14df-4d26-8493-0c9d3e570139",
+     "mountpoints": [
+      "/srv/recovery"
+     ],
+     "model": null,
+     "serial": null,
+     "tran": null,
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": "gpt"
+    },
+    {
+     "name": "sdb3",
+     "kname": "sdb3",
+     "path": "/dev/sdb3",
+     "type": "part",
+     "size": 25769803776,
+     "fstype": "LVM2_member",
+     "label": null,
+     "uuid": "xFc6fz-y1Xw-GTvn-YQcb-ETuz-J3Jq-T6kcqf",
+     "mountpoints": [
+      null
+     ],
+     "model": null,
+     "serial": null,
+     "tran": null,
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": "gpt",
+     "children": [
+      {
+       "name": "system-root",
+       "kname": "dm-0",
+       "path": "/dev/mapper/system-root",
+       "type": "lvm",
+       "size": 12884901888,
+       "fstype": "ext4",
+       "label": null,
+       "uuid": "c33c7d35-9ec7-4d0c-a7fc-01354393f9be",
+       "mountpoints": [
+        "/srv/apps"
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      },
+      {
+       "name": "system-swap",
+       "kname": "dm-1",
+       "path": "/dev/mapper/system-swap",
+       "type": "lvm",
+       "size": 2147483648,
+       "fstype": "swap",
+       "label": null,
+       "uuid": "fcb05920-f6ce-4280-828a-8a5289c3544d",
+       "mountpoints": [
+        "[SWAP]"
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      },
+      {
+       "name": "system-logs",
+       "kname": "dm-2",
+       "path": "/dev/mapper/system-logs",
+       "type": "lvm",
+       "size": 4294967296,
+       "fstype": "xfs",
+       "label": null,
+       "uuid": "07d88e88-48e1-4294-af92-4cb24e05568c",
+       "mountpoints": [
+        "/var/log/app"
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sdc",
+   "kname": "sdc",
+   "path": "/dev/sdc",
+   "type": "disk",
+   "size": 8589934592,
+   "fstype": "linux_raid_member",
+   "label": "lvmx-vm:0",
+   "uuid": "114e2bc6-61d1-807a-a1c0-f09107a07674",
+   "mountpoints": [
+    null
+   ],
+   "model": "Demo HDD 8GB",
+   "serial": "DEMO-SDC",
+   "tran": "sata",
+   "rota": true,
+   "rm": false,
+   "ro": false,
+   "pttype": null,
+   "children": [
+    {
+     "name": "md0",
+     "kname": "md0",
+     "path": "/dev/md0",
+     "type": "raid1",
+     "size": 8580497408,
+     "fstype": "crypto_LUKS",
+     "label": null,
+     "uuid": "b590d55d-9c4d-4a40-a321-1937dc2a1d4c",
+     "mountpoints": [
+      null
+     ],
+     "model": null,
+     "serial": null,
+     "tran": null,
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": null,
+     "children": [
+      {
+       "name": "secure",
+       "kname": "dm-3",
+       "path": "/dev/mapper/secure",
+       "type": "crypt",
+       "size": 8563720192,
+       "fstype": "ext4",
+       "label": "secure",
+       "uuid": "e66d347b-d10f-424b-95d7-736c540eae4f",
+       "mountpoints": [
+        "/srv/secure"
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sdd",
+   "kname": "sdd",
+   "path": "/dev/sdd",
+   "type": "disk",
+   "size": 8589934592,
+   "fstype": "linux_raid_member",
+   "label": "lvmx-vm:0",
+   "uuid": "114e2bc6-61d1-807a-a1c0-f09107a07674",
+   "mountpoints": [
+    null
+   ],
+   "model": "Demo HDD 8GB",
+   "serial": "DEMO-SDD",
+   "tran": "sata",
+   "rota": true,
+   "rm": false,
+   "ro": false,
+   "pttype": null,
+   "children": [
+    {
+     "name": "md0",
+     "kname": "md0",
+     "path": "/dev/md0",
+     "type": "raid1",
+     "size": 8580497408,
+     "fstype": "crypto_LUKS",
+     "label": null,
+     "uuid": "b590d55d-9c4d-4a40-a321-1937dc2a1d4c",
+     "mountpoints": [
+      null
+     ],
+     "model": null,
+     "serial": null,
+     "tran": null,
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": null,
+     "children": [
+      {
+       "name": "secure",
+       "kname": "dm-3",
+       "path": "/dev/mapper/secure",
+       "type": "crypt",
+       "size": 8563720192,
+       "fstype": "ext4",
+       "label": "secure",
+       "uuid": "e66d347b-d10f-424b-95d7-736c540eae4f",
+       "mountpoints": [
+        "/srv/secure"
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sde",
+   "kname": "sde",
+   "path": "/dev/sde",
+   "type": "disk",
+   "size": 10737418240,
+   "fstype": "linux_raid_member",
+   "label": "lvmx-vm:1",
+   "uuid": "6a69f741-a4d9-ce66-5501-dd0be904cfc8",
+   "mountpoints": [
+    null
+   ],
+   "model": "Demo HDD 10GB",
+   "serial": "DEMO-SDE",
+   "tran": "sas",
+   "rota": true,
+   "rm": false,
+   "ro": false,
+   "pttype": null,
+   "children": [
+    {
+     "name": "md1",
+     "kname": "md1",
+     "path": "/dev/md1",
+     "type": "raid5",
+     "size": 21455962112,
+     "fstype": "LVM2_member",
+     "label": null,
+     "uuid": "m24eRa-Hz1K-SPaZ-Y65J-wbZD-LTfg-GAOpNu",
+     "mountpoints": [
+      null
+     ],
+     "model": null,
+     "serial": null,
+     "tran": null,
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": null,
+     "children": [
+      {
+       "name": "data-media",
+       "kname": "dm-4",
+       "path": "/dev/mapper/data-media",
+       "type": "lvm",
+       "size": 8589934592,
+       "fstype": "xfs",
+       "label": null,
+       "uuid": "8f760616-9338-4785-9884-2e6b07ebfa55",
+       "mountpoints": [
+        "/srv/media"
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      },
+      {
+       "name": "data-pool_tmeta",
+       "kname": "dm-6",
+       "path": "/dev/mapper/data-pool_tmeta",
+       "type": "lvm",
+       "size": 4194304,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-pool-tpool",
+         "kname": "dm-8",
+         "path": "/dev/mapper/data-pool-tpool",
+         "type": "lvm",
+         "size": 2147483648,
+         "fstype": null,
+         "label": null,
+         "uuid": null,
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null,
+         "children": [
+          {
+           "name": "data-pool",
+           "kname": "dm-9",
+           "path": "/dev/mapper/data-pool",
+           "type": "lvm",
+           "size": 2147483648,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": true,
+           "pttype": null
+          },
+          {
+           "name": "data-vm1",
+           "kname": "dm-10",
+           "path": "/dev/mapper/data-vm1",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": "ext4",
+           "label": null,
+           "uuid": "89b3d945-80c9-4d87-aeca-2161e7442891",
+           "mountpoints": [
+            "/var/lib/vm1"
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          },
+          {
+           "name": "data-vm2",
+           "kname": "dm-11",
+           "path": "/dev/mapper/data-vm2",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "data-pool_tdata",
+       "kname": "dm-7",
+       "path": "/dev/mapper/data-pool_tdata",
+       "type": "lvm",
+       "size": 2147483648,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-pool-tpool",
+         "kname": "dm-8",
+         "path": "/dev/mapper/data-pool-tpool",
+         "type": "lvm",
+         "size": 2147483648,
+         "fstype": null,
+         "label": null,
+         "uuid": null,
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null,
+         "children": [
+          {
+           "name": "data-pool",
+           "kname": "dm-9",
+           "path": "/dev/mapper/data-pool",
+           "type": "lvm",
+           "size": 2147483648,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": true,
+           "pttype": null
+          },
+          {
+           "name": "data-vm1",
+           "kname": "dm-10",
+           "path": "/dev/mapper/data-vm1",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": "ext4",
+           "label": null,
+           "uuid": "89b3d945-80c9-4d87-aeca-2161e7442891",
+           "mountpoints": [
+            "/var/lib/vm1"
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          },
+          {
+           "name": "data-vm2",
+           "kname": "dm-11",
+           "path": "/dev/mapper/data-vm2",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "data-spare",
+       "kname": "dm-12",
+       "path": "/dev/mapper/data-spare",
+       "type": "lvm",
+       "size": 1073741824,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      },
+      {
+       "name": "data-db-real",
+       "kname": "dm-13",
+       "path": "/dev/mapper/data-db-real",
+       "type": "lvm",
+       "size": 3221225472,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-db",
+         "kname": "dm-5",
+         "path": "/dev/mapper/data-db",
+         "type": "lvm",
+         "size": 3221225472,
+         "fstype": "ext4",
+         "label": null,
+         "uuid": "725893bf-8916-496b-b681-ab3f21729c38",
+         "mountpoints": [
+          "/var/lib/db"
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null
+        },
+        {
+         "name": "data-db--snap",
+         "kname": "dm-15",
+         "path": "/dev/mapper/data-db--snap",
+         "type": "lvm",
+         "size": 3221225472,
+         "fstype": "ext4",
+         "label": null,
+         "uuid": "725893bf-8916-496b-b681-ab3f21729c38",
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null
+        }
+       ]
+      },
+      {
+       "name": "data-db--snap-cow",
+       "kname": "dm-14",
+       "path": "/dev/mapper/data-db--snap-cow",
+       "type": "lvm",
+       "size": 268435456,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-db--snap",
+         "kname": "dm-15",
+         "path": "/dev/mapper/data-db--snap",
+         "type": "lvm",
+         "size": 3221225472,
+         "fstype": "ext4",
+         "label": null,
+         "uuid": "725893bf-8916-496b-b681-ab3f21729c38",
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sdf",
+   "kname": "sdf",
+   "path": "/dev/sdf",
+   "type": "disk",
+   "size": 10737418240,
+   "fstype": "linux_raid_member",
+   "label": "lvmx-vm:1",
+   "uuid": "6a69f741-a4d9-ce66-5501-dd0be904cfc8",
+   "mountpoints": [
+    null
+   ],
+   "model": "Demo HDD 10GB",
+   "serial": "DEMO-SDF",
+   "tran": "sas",
+   "rota": true,
+   "rm": false,
+   "ro": false,
+   "pttype": null,
+   "children": [
+    {
+     "name": "md1",
+     "kname": "md1",
+     "path": "/dev/md1",
+     "type": "raid5",
+     "size": 21455962112,
+     "fstype": "LVM2_member",
+     "label": null,
+     "uuid": "m24eRa-Hz1K-SPaZ-Y65J-wbZD-LTfg-GAOpNu",
+     "mountpoints": [
+      null
+     ],
+     "model": null,
+     "serial": null,
+     "tran": null,
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": null,
+     "children": [
+      {
+       "name": "data-media",
+       "kname": "dm-4",
+       "path": "/dev/mapper/data-media",
+       "type": "lvm",
+       "size": 8589934592,
+       "fstype": "xfs",
+       "label": null,
+       "uuid": "8f760616-9338-4785-9884-2e6b07ebfa55",
+       "mountpoints": [
+        "/srv/media"
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      },
+      {
+       "name": "data-pool_tmeta",
+       "kname": "dm-6",
+       "path": "/dev/mapper/data-pool_tmeta",
+       "type": "lvm",
+       "size": 4194304,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-pool-tpool",
+         "kname": "dm-8",
+         "path": "/dev/mapper/data-pool-tpool",
+         "type": "lvm",
+         "size": 2147483648,
+         "fstype": null,
+         "label": null,
+         "uuid": null,
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null,
+         "children": [
+          {
+           "name": "data-pool",
+           "kname": "dm-9",
+           "path": "/dev/mapper/data-pool",
+           "type": "lvm",
+           "size": 2147483648,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": true,
+           "pttype": null
+          },
+          {
+           "name": "data-vm1",
+           "kname": "dm-10",
+           "path": "/dev/mapper/data-vm1",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": "ext4",
+           "label": null,
+           "uuid": "89b3d945-80c9-4d87-aeca-2161e7442891",
+           "mountpoints": [
+            "/var/lib/vm1"
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          },
+          {
+           "name": "data-vm2",
+           "kname": "dm-11",
+           "path": "/dev/mapper/data-vm2",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "data-pool_tdata",
+       "kname": "dm-7",
+       "path": "/dev/mapper/data-pool_tdata",
+       "type": "lvm",
+       "size": 2147483648,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-pool-tpool",
+         "kname": "dm-8",
+         "path": "/dev/mapper/data-pool-tpool",
+         "type": "lvm",
+         "size": 2147483648,
+         "fstype": null,
+         "label": null,
+         "uuid": null,
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null,
+         "children": [
+          {
+           "name": "data-pool",
+           "kname": "dm-9",
+           "path": "/dev/mapper/data-pool",
+           "type": "lvm",
+           "size": 2147483648,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": true,
+           "pttype": null
+          },
+          {
+           "name": "data-vm1",
+           "kname": "dm-10",
+           "path": "/dev/mapper/data-vm1",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": "ext4",
+           "label": null,
+           "uuid": "89b3d945-80c9-4d87-aeca-2161e7442891",
+           "mountpoints": [
+            "/var/lib/vm1"
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          },
+          {
+           "name": "data-vm2",
+           "kname": "dm-11",
+           "path": "/dev/mapper/data-vm2",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "data-spare",
+       "kname": "dm-12",
+       "path": "/dev/mapper/data-spare",
+       "type": "lvm",
+       "size": 1073741824,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      },
+      {
+       "name": "data-db-real",
+       "kname": "dm-13",
+       "path": "/dev/mapper/data-db-real",
+       "type": "lvm",
+       "size": 3221225472,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-db",
+         "kname": "dm-5",
+         "path": "/dev/mapper/data-db",
+         "type": "lvm",
+         "size": 3221225472,
+         "fstype": "ext4",
+         "label": null,
+         "uuid": "725893bf-8916-496b-b681-ab3f21729c38",
+         "mountpoints": [
+          "/var/lib/db"
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null
+        },
+        {
+         "name": "data-db--snap",
+         "kname": "dm-15",
+         "path": "/dev/mapper/data-db--snap",
+         "type": "lvm",
+         "size": 3221225472,
+         "fstype": "ext4",
+         "label": null,
+         "uuid": "725893bf-8916-496b-b681-ab3f21729c38",
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null
+        }
+       ]
+      },
+      {
+       "name": "data-db--snap-cow",
+       "kname": "dm-14",
+       "path": "/dev/mapper/data-db--snap-cow",
+       "type": "lvm",
+       "size": 268435456,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-db--snap",
+         "kname": "dm-15",
+         "path": "/dev/mapper/data-db--snap",
+         "type": "lvm",
+         "size": 3221225472,
+         "fstype": "ext4",
+         "label": null,
+         "uuid": "725893bf-8916-496b-b681-ab3f21729c38",
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sdg",
+   "kname": "sdg",
+   "path": "/dev/sdg",
+   "type": "disk",
+   "size": 10737418240,
+   "fstype": "linux_raid_member",
+   "label": "lvmx-vm:1",
+   "uuid": "6a69f741-a4d9-ce66-5501-dd0be904cfc8",
+   "mountpoints": [
+    null
+   ],
+   "model": "Demo HDD 10GB",
+   "serial": "DEMO-SDG",
+   "tran": "sas",
+   "rota": true,
+   "rm": false,
+   "ro": false,
+   "pttype": null,
+   "children": [
+    {
+     "name": "md1",
+     "kname": "md1",
+     "path": "/dev/md1",
+     "type": "raid5",
+     "size": 21455962112,
+     "fstype": "LVM2_member",
+     "label": null,
+     "uuid": "m24eRa-Hz1K-SPaZ-Y65J-wbZD-LTfg-GAOpNu",
+     "mountpoints": [
+      null
+     ],
+     "model": null,
+     "serial": null,
+     "tran": null,
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": null,
+     "children": [
+      {
+       "name": "data-media",
+       "kname": "dm-4",
+       "path": "/dev/mapper/data-media",
+       "type": "lvm",
+       "size": 8589934592,
+       "fstype": "xfs",
+       "label": null,
+       "uuid": "8f760616-9338-4785-9884-2e6b07ebfa55",
+       "mountpoints": [
+        "/srv/media"
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      },
+      {
+       "name": "data-pool_tmeta",
+       "kname": "dm-6",
+       "path": "/dev/mapper/data-pool_tmeta",
+       "type": "lvm",
+       "size": 4194304,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-pool-tpool",
+         "kname": "dm-8",
+         "path": "/dev/mapper/data-pool-tpool",
+         "type": "lvm",
+         "size": 2147483648,
+         "fstype": null,
+         "label": null,
+         "uuid": null,
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null,
+         "children": [
+          {
+           "name": "data-pool",
+           "kname": "dm-9",
+           "path": "/dev/mapper/data-pool",
+           "type": "lvm",
+           "size": 2147483648,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": true,
+           "pttype": null
+          },
+          {
+           "name": "data-vm1",
+           "kname": "dm-10",
+           "path": "/dev/mapper/data-vm1",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": "ext4",
+           "label": null,
+           "uuid": "89b3d945-80c9-4d87-aeca-2161e7442891",
+           "mountpoints": [
+            "/var/lib/vm1"
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          },
+          {
+           "name": "data-vm2",
+           "kname": "dm-11",
+           "path": "/dev/mapper/data-vm2",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "data-pool_tdata",
+       "kname": "dm-7",
+       "path": "/dev/mapper/data-pool_tdata",
+       "type": "lvm",
+       "size": 2147483648,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-pool-tpool",
+         "kname": "dm-8",
+         "path": "/dev/mapper/data-pool-tpool",
+         "type": "lvm",
+         "size": 2147483648,
+         "fstype": null,
+         "label": null,
+         "uuid": null,
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null,
+         "children": [
+          {
+           "name": "data-pool",
+           "kname": "dm-9",
+           "path": "/dev/mapper/data-pool",
+           "type": "lvm",
+           "size": 2147483648,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": true,
+           "pttype": null
+          },
+          {
+           "name": "data-vm1",
+           "kname": "dm-10",
+           "path": "/dev/mapper/data-vm1",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": "ext4",
+           "label": null,
+           "uuid": "89b3d945-80c9-4d87-aeca-2161e7442891",
+           "mountpoints": [
+            "/var/lib/vm1"
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          },
+          {
+           "name": "data-vm2",
+           "kname": "dm-11",
+           "path": "/dev/mapper/data-vm2",
+           "type": "lvm",
+           "size": 6442450944,
+           "fstype": null,
+           "label": null,
+           "uuid": null,
+           "mountpoints": [
+            null
+           ],
+           "model": null,
+           "serial": null,
+           "tran": null,
+           "rota": true,
+           "rm": false,
+           "ro": false,
+           "pttype": null
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "data-spare",
+       "kname": "dm-12",
+       "path": "/dev/mapper/data-spare",
+       "type": "lvm",
+       "size": 1073741824,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null
+      },
+      {
+       "name": "data-db-real",
+       "kname": "dm-13",
+       "path": "/dev/mapper/data-db-real",
+       "type": "lvm",
+       "size": 3221225472,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-db",
+         "kname": "dm-5",
+         "path": "/dev/mapper/data-db",
+         "type": "lvm",
+         "size": 3221225472,
+         "fstype": "ext4",
+         "label": null,
+         "uuid": "725893bf-8916-496b-b681-ab3f21729c38",
+         "mountpoints": [
+          "/var/lib/db"
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null
+        },
+        {
+         "name": "data-db--snap",
+         "kname": "dm-15",
+         "path": "/dev/mapper/data-db--snap",
+         "type": "lvm",
+         "size": 3221225472,
+         "fstype": "ext4",
+         "label": null,
+         "uuid": "725893bf-8916-496b-b681-ab3f21729c38",
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null
+        }
+       ]
+      },
+      {
+       "name": "data-db--snap-cow",
+       "kname": "dm-14",
+       "path": "/dev/mapper/data-db--snap-cow",
+       "type": "lvm",
+       "size": 268435456,
+       "fstype": null,
+       "label": null,
+       "uuid": null,
+       "mountpoints": [
+        null
+       ],
+       "model": null,
+       "serial": null,
+       "tran": null,
+       "rota": true,
+       "rm": false,
+       "ro": false,
+       "pttype": null,
+       "children": [
+        {
+         "name": "data-db--snap",
+         "kname": "dm-15",
+         "path": "/dev/mapper/data-db--snap",
+         "type": "lvm",
+         "size": 3221225472,
+         "fstype": "ext4",
+         "label": null,
+         "uuid": "725893bf-8916-496b-b681-ab3f21729c38",
+         "mountpoints": [
+          null
+         ],
+         "model": null,
+         "serial": null,
+         "tran": null,
+         "rota": true,
+         "rm": false,
+         "ro": false,
+         "pttype": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "sdh",
+   "kname": "sdh",
+   "path": "/dev/sdh",
+   "type": "disk",
+   "size": 6442450944,
+   "fstype": null,
+   "label": null,
+   "uuid": null,
+   "mountpoints": [
+    null
+   ],
+   "model": "Demo SSD 6GB",
+   "serial": "DEMO-SDH",
+   "tran": "usb",
+   "rota": false,
+   "rm": true,
+   "ro": false,
+   "pttype": null
+  },
+  {
+   "name": "sdi",
+   "kname": "sdi",
+   "path": "/dev/sdi",
+   "type": "disk",
+   "size": 4294967296,
+   "fstype": "ext4",
+   "label": "old-backup",
+   "uuid": "a070f6d9-7173-4e79-89c8-beea946a29da",
+   "mountpoints": [
+    null
+   ],
+   "model": "Demo Backup 4GB",
+   "serial": "DEMO-SDI",
+   "tran": "usb",
+   "rota": false,
+   "rm": true,
+   "ro": false,
+   "pttype": null
+  },
+  {
+   "name": "sda",
+   "kname": "sda",
+   "path": "/dev/sda",
+   "type": "disk",
+   "size": 12884901888,
+   "fstype": null,
+   "label": null,
+   "uuid": null,
+   "mountpoints": [
+    null
+   ],
+   "model": "Demo Virtual System Disk",
+   "serial": "DEMO-SDA",
+   "tran": "sata",
+   "rota": false,
+   "rm": false,
+   "ro": false,
+   "pttype": "gpt",
+   "children": [
+    {
+     "name": "sda1",
+     "kname": "sda1",
+     "path": "/dev/sda1",
+     "type": "part",
+     "size": 11810094592,
+     "fstype": "ext4",
+     "label": "cloudimg-rootfs",
+     "uuid": "07e26f15-9548-4f91-a02c-728fc25e2cef",
+     "mountpoints": [
+      "/"
+     ],
+     "model": null,
+     "serial": null,
+     "tran": "virtio",
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": "gpt"
+    },
+    {
+     "name": "sda14",
+     "kname": "sda14",
+     "path": "/dev/sda14",
+     "type": "part",
+     "size": 4194304,
+     "fstype": null,
+     "label": null,
+     "uuid": null,
+     "mountpoints": [
+      null
+     ],
+     "model": null,
+     "serial": null,
+     "tran": "virtio",
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": "gpt"
+    },
+    {
+     "name": "sda15",
+     "kname": "sda15",
+     "path": "/dev/sda15",
+     "type": "part",
+     "size": 111149056,
+     "fstype": "vfat",
+     "label": "UEFI",
+     "uuid": "91BC-255C",
+     "mountpoints": [
+      "/boot/efi"
+     ],
+     "model": null,
+     "serial": null,
+     "tran": "virtio",
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": "gpt"
+    },
+    {
+     "name": "sda16",
+     "kname": "sda16",
+     "path": "/dev/sda16",
+     "type": "part",
+     "size": 957350400,
+     "fstype": "ext4",
+     "label": "BOOT",
+     "uuid": "d1153acf-82e0-4d7f-ab9c-d536e8e554ae",
+     "mountpoints": [
+      "/boot"
+     ],
+     "model": null,
+     "serial": null,
+     "tran": "virtio",
+     "rota": true,
+     "rm": false,
+     "ro": false,
+     "pttype": "gpt"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+  {
+      "report": [
+          {
+              "vg": [
+                  {"vg_name":"data", "vg_size":"21453864960", "vg_free":"6144655360", "vg_extent_size":"4194304", "pv_count":"1", "lv_count":"8", "vg_missing_pv_count":"0"},
+                  {"vg_name":"system", "vg_size":"25765609472", "vg_free":"6438256640", "vg_extent_size":"4194304", "pv_count":"1", "lv_count":"3", "vg_missing_pv_count":"0"}
+              ]
+          }
+      ]
+  }

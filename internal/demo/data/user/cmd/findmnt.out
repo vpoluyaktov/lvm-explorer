@@ -1,0 +1,215 @@
+{
+   "filesystems": [
+      {
+         "source": "sysfs",
+         "target": "/sys",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "proc",
+         "target": "/proc",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "udev",
+         "target": "/dev",
+         "size": 2032754688,
+         "used": 0,
+         "avail": 2032754688,
+         "options": "rw,nosuid,relatime,size=1985112k,nr_inodes=496278,mode=755,inode64"
+      },{
+         "source": "devpts",
+         "target": "/dev/pts",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000"
+      },{
+         "source": "tmpfs",
+         "target": "/run",
+         "size": 410537984,
+         "used": 1126400,
+         "avail": 409411584,
+         "options": "rw,nosuid,nodev,noexec,relatime,size=400916k,mode=755,inode64"
+      },{
+         "source": "/dev/sda1",
+         "target": "/",
+         "size": 11362635776,
+         "used": 5763354624,
+         "avail": 5582503936,
+         "options": "rw,relatime,discard,errors=remount-ro,commit=30"
+      },{
+         "source": "securityfs",
+         "target": "/sys/kernel/security",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "tmpfs",
+         "target": "/dev/shm",
+         "size": 2052673536,
+         "used": 0,
+         "avail": 2052673536,
+         "options": "rw,nosuid,nodev,inode64"
+      },{
+         "source": "tmpfs",
+         "target": "/run/lock",
+         "size": 5242880,
+         "used": 0,
+         "avail": 5242880,
+         "options": "rw,nosuid,nodev,noexec,relatime,size=5120k,inode64"
+      },{
+         "source": "cgroup2",
+         "target": "/sys/fs/cgroup",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot"
+      },{
+         "source": "pstore",
+         "target": "/sys/fs/pstore",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "bpf",
+         "target": "/sys/fs/bpf",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime,mode=700"
+      },{
+         "source": "systemd-1",
+         "target": "/proc/sys/fs/binfmt_misc",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,relatime,fd=32,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=1504"
+      },{
+         "source": "hugetlbfs",
+         "target": "/dev/hugepages",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,relatime,pagesize=2M"
+      },{
+         "source": "mqueue",
+         "target": "/dev/mqueue",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "debugfs",
+         "target": "/sys/kernel/debug",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "tracefs",
+         "target": "/sys/kernel/tracing",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "fusectl",
+         "target": "/sys/fs/fuse/connections",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "configfs",
+         "target": "/sys/kernel/config",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "/dev/sda16",
+         "target": "/boot",
+         "size": 923156480,
+         "used": 66461696,
+         "avail": 792051712,
+         "options": "rw,relatime"
+      },{
+         "source": "/dev/sda15",
+         "target": "/boot/efi",
+         "size": 109395456,
+         "used": 6399488,
+         "avail": 102995968,
+         "options": "rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro"
+      },{
+         "source": "binfmt_misc",
+         "target": "/proc/sys/fs/binfmt_misc",
+         "size": 0,
+         "used": 0,
+         "avail": 0,
+         "options": "rw,nosuid,nodev,noexec,relatime"
+      },{
+         "source": "/dev/mapper/system-root",
+         "target": "/srv/apps",
+         "size": 12769435648,
+         "used": 5368737792,
+         "avail": 6739677184,
+         "options": "rw,relatime"
+      },{
+         "source": "/dev/mapper/system-logs",
+         "target": "/var/log/app",
+         "size": 4227858432,
+         "used": 114864128,
+         "avail": 4112994304,
+         "options": "rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,noquota"
+      },{
+         "source": "/dev/mapper/data-media",
+         "target": "/srv/media",
+         "size": 8518631424,
+         "used": 8061665280,
+         "avail": 456966144,
+         "options": "rw,relatime,attr2,inode64,logbufs=8,logbsize=32k,sunit=1024,swidth=2048,noquota"
+      },{
+         "source": "/dev/mapper/data-db",
+         "target": "/var/lib/db",
+         "size": 3139248128,
+         "used": 225468416,
+         "avail": 2735943680,
+         "options": "rw,relatime,stripe=256"
+      },{
+         "source": "/dev/mapper/data-vm1",
+         "target": "/var/lib/vm1",
+         "size": 6344441856,
+         "used": 1572892672,
+         "avail": 4432650240,
+         "options": "rw,relatime,stripe=256"
+      },{
+         "source": "/dev/sdb2",
+         "target": "/srv/recovery",
+         "size": 1032335360,
+         "used": 24576,
+         "avail": 961847296,
+         "options": "rw,relatime"
+      },{
+         "source": "/dev/mapper/secure",
+         "target": "/srv/secure",
+         "size": 8453169152,
+         "used": 2147512320,
+         "avail": 5860696064,
+         "options": "rw,relatime"
+      },{
+         "source": "tmpfs",
+         "target": "/run/user/0",
+         "size": 410533888,
+         "used": 12288,
+         "avail": 410521600,
+         "options": "rw,nosuid,nodev,relatime,size=400912k,nr_inodes=100228,mode=700,inode64"
+      }
+   ]
+}
