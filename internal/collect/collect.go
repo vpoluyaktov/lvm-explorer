@@ -349,7 +349,7 @@ func (c *Collector) addLVNodes(s *state) {
 			}
 		}
 		if e.uuid.suffix == "tpool" || e.uuid.suffix == "pool" {
-			n.Kind = model.KindThinPool
+			n.Kind, n.ReadOnly = model.KindThinPool, false
 			n.Size = e.Size.uint()
 		}
 		for _, p := range e.parents {

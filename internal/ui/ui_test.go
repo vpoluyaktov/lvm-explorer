@@ -166,6 +166,13 @@ func TestStackDetailsAndWarnings(t *testing.T) {
 	h.see("SMART FAILED", "not mounted")
 }
 
+func TestScrollBarLeavesThePercentSign(t *testing.T) {
+	for _, width := range []int{80, 110, 160} {
+		h := start(t, width, 31, demoOptions())
+		h.see("63%▲")
+	}
+}
+
 func TestKeysMoveAndFold(t *testing.T) {
 	h := start(t, 120, 36, demoOptions())
 	h.see("Warnings (8)")

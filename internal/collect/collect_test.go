@@ -59,6 +59,9 @@ func TestStackAsRoot(t *testing.T) {
 			t.Errorf("internal volume shown: %s", id)
 		}
 	}
+	if node(t, s, "lv:data/pool").ReadOnly {
+		t.Error("a thin pool is not read-only")
+	}
 	if r := node(t, s, "blk:md1").RAID; !r.Degraded() || r.Want != 3 || r.Have != 2 || !slices.Equal(r.Failed, []string{"sdg"}) {
 		t.Errorf("md1 = %+v", r)
 	}

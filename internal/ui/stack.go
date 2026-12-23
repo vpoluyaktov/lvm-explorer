@@ -232,9 +232,9 @@ func (v *stackView) DisplayObject(scr *vtui.ScreenBuf) {
 	if meter > 0 {
 		usageWidth += meter + 1
 	}
-	nameWidth := right - v.X1 - sizeWidth - usageWidth - 2
+	nameWidth := right - v.X1 - sizeWidth - usageWidth - 3
 	if nameWidth < 8 {
-		nameWidth, usageWidth = right-v.X1-sizeWidth-1, 0
+		nameWidth, usageWidth = right-v.X1-sizeWidth-2, 0
 	}
 	for i := 0; i < v.height() && v.top+i < len(v.rows); i++ {
 		v.drawRow(scr, v.Y1+i, v.rows[v.top+i], v.top+i == v.sel, nameWidth, usageWidth, meter)
