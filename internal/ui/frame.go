@@ -2,11 +2,13 @@ package ui
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/unxed/vtinput"
 	"github.com/unxed/vtui"
 
+	"github.com/vpoluyaktov/lvm-explorer/internal/manage"
 	"github.com/vpoluyaktov/lvm-explorer/internal/model"
 )
 
@@ -250,6 +252,12 @@ func (f *mainFrame) ProcessKey(e *vtinput.InputEvent) (handled bool) {
 			f.switchPane()
 		}
 	default:
+		for op, key := range opKeys {
+			if key.code == e.VirtualKeyCode {
+				f.app.act(op)
+				return true
+			}
+		}
 		return f.paneKey(e)
 	}
 	return true
@@ -322,9 +330,26 @@ func (f *mainFrame) HandleBroadcast(int, any) bool { return false }
 
 func (f *mainFrame) Valid(int) bool { return true }
 
+// GetKeyLabels names the keys, and dims the changes that the selected node
+// does not allow. A slot is a twelfth of the width, so words are shortened on
+// a narrow screen.
 func (f *mainFrame) GetKeyLabels() *vtui.KeySet {
-	// Slots are width/12 cells, so at 80 columns a label has four.
-	return &vtui.KeySet{Normal: vtui.KeyBarLabels{0: "Help", 4: "Scan", 6: "Act", 8: "Menu", 9: "Quit"}}
+	labels := vtui.KeyBarLabels{0: "Help", 4: "Scan", 6: "Act", 8: "Menu", 9: "Quit"}
+	words := map[manage.Op]string{
+		manage.Extend: "Grow", manage.Reduce: "Shrk", manage.Create: "New",
+		manage.Snapshot: "Snap", manage.Remove: "Del",
+	}
+	if f.width/12 >= 8 {
+		words[manage.Extend], words[manage.Reduce] = "Extend", "Reduce"
+		words[manage.Create], words[manage.Remove] = "Create", "Remove"
+	}
+	var disabled vtui.KeyBarDisabled
+	for op, key := range opKeys {
+		slot := int(key.code - vtinput.VK_F1)
+		labels[slot], disabled[slot] = words[op], !f.app.available(op)
+	}
+	disabled[6] = !slices.ContainsFunc(allOps, f.app.available)
+	return &vtui.KeySet{Normal: labels, NormalDisabled: disabled}
 }
 
 // mount builds the frames and global bars on an initialised FrameManager.

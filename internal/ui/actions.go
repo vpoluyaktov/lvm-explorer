@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/unxed/vtinput"
 	"github.com/unxed/vtui"
 
 	"github.com/vpoluyaktov/lvm-explorer/internal/diagnose"
@@ -23,15 +24,29 @@ var opLabels = map[manage.Op]string{
 	manage.Reduce: "Re&duce...", manage.Remove: "&Remove...",
 }
 
+// opKeys are the keys that start a change without going through the menu.
+var opKeys = map[manage.Op]struct {
+	code uint16
+	name string
+}{
+	manage.Extend: {vtinput.VK_F2, "F2"}, manage.Reduce: {vtinput.VK_F3, "F3"},
+	manage.Create: {vtinput.VK_F4, "F4"}, manage.Snapshot: {vtinput.VK_F6, "F6"},
+	manage.Remove: {vtinput.VK_F8, "F8"},
+}
+
+// available reports whether a change can be asked for on the selected node.
+func (a *app) available(op manage.Op) bool {
+	return a.opts.Runner != nil && a.busy == "" && slices.Contains(manage.Ops(a.selectedNode()), op)
+}
+
 var allOps = []manage.Op{manage.Extend, manage.Create, manage.Snapshot, manage.Reduce, manage.Remove}
 
 func (a *app) actionItems() []vtui.MenuItem {
-	offered := manage.Ops(a.selectedNode())
 	var items []vtui.MenuItem
 	for _, op := range allOps {
 		items = append(items, vtui.MenuItem{
-			Text: opLabels[op], OnClick: a.safe(func() { a.act(op) }),
-			Disabled: a.opts.Runner == nil || a.busy != "" || !slices.Contains(offered, op),
+			Text: opLabels[op], Shortcut: opKeys[op].name, OnClick: a.safe(func() { a.act(op) }),
+			Disabled: !a.available(op),
 		})
 	}
 	return items

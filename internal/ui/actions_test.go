@@ -218,3 +218,39 @@ func TestCannotQuitDuringAChange(t *testing.T) {
 	close(release)
 	h.see("Finished without errors")
 }
+
+func TestKeyBarActions(t *testing.T) {
+	opts, r := managed()
+	h := start(t, 120, 36, opts)
+	h.see("Warnings (8)", "Extend", "Reduce", "Create", "Snap", "Remove")
+
+	h.selected("lv:system/root")
+	h.key(vtinput.VK_F2)
+	h.see("Add (500M, 2G, 50%FREE):")
+	h.key(vtinput.VK_ESCAPE)
+
+	h.selected("lv:data/spare")
+	h.key(vtinput.VK_F8)
+	h.see("lvremove --yes data/spare", "Type spare to confirm")
+	h.key(vtinput.VK_ESCAPE)
+
+	// A key that does not apply to the selection says so and does nothing.
+	h.selected("vg:data")
+	labels := h.a.frame.GetKeyLabels()
+	if !labels.NormalDisabled[7] || labels.NormalDisabled[3] {
+		t.Errorf("a volume group allows Create and not Remove: %v", labels.NormalDisabled)
+	}
+	h.key(vtinput.VK_F8)
+	h.see("Refused", "Cannot remove data")
+	if len(r.ran) != 0 {
+		t.Fatalf("ran %v", r.ran)
+	}
+}
+
+func TestKeyBarFitsNarrowScreens(t *testing.T) {
+	h := start(t, 80, 24, userOptions())
+	h.see("2Grow", "3Shrk", "4New", "6Snap", "8Del", "10Quit")
+	h.selected("lv:data/db")
+	h.key(vtinput.VK_F2)
+	h.see("Run with sudo to change volumes")
+}

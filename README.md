@@ -75,17 +75,17 @@ You do this inside the app; there is nothing to type at a shell prompt.
 
 1. Start it with `sudo lvm-explorer`.
 2. Select a volume, thin pool, snapshot or volume group in the tree.
-3. Press **F7**, or open the **Volume** menu, and pick an action.
+3. Press the action's key from the bottom bar, or **F7** for a list of actions.
 4. Fill in what it asks for, such as a size or a name.
 5. Read the confirmation and choose **Run**. The app makes the change and reloads the tree.
 
 | Action | Available on | What it does |
 |--------|--------------|--------------|
-| Extend | volume, thin pool, snapshot | Makes it bigger, together with its filesystem |
-| Create volume | volume group, thin pool | Adds a volume, formatted as ext4 or XFS if you like; it is not mounted |
-| Snapshot | volume | Keeps a point-in-time copy |
-| Reduce | volume | Makes it smaller, together with its filesystem |
-| Remove | volume, thin pool, snapshot | Deletes it |
+| Extend (**F2**) | volume, thin pool, snapshot | Makes it bigger, together with its filesystem |
+| Create volume (**F4**) | volume group, thin pool | Adds a volume, formatted as ext4 or XFS if you like; it is not mounted |
+| Snapshot (**F6**) | volume | Keeps a point-in-time copy |
+| Reduce (**F3**) | volume | Makes it smaller, together with its filesystem |
+| Remove (**F8**) | volume, thin pool, snapshot | Deletes it |
 
 The confirmation lists the LVM commands the app is about to run, so that you can check them
 before anything changes.
@@ -142,8 +142,13 @@ The second row of the screen always shows the mode.
 | Enter | Open or close; on `^`, go to the full entry; on a warning, go to the device |
 | Tab, Shift+Tab | Tree, details, warnings |
 | F1 | Help |
+| F2 | Extend the selected volume (root) |
+| F3 | Reduce it (root) |
+| F4 | Create a volume (root) |
 | F5 | Reload, including drive health |
-| F7 | Change the selected volume (root) |
+| F6 | Take a snapshot (root) |
+| F7 | List the changes for the selected item (root) |
+| F8 | Remove it (root) |
 | F9 | Menu |
 | F10, Ctrl+C | Quit |
 
