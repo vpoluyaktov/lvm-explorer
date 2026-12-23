@@ -43,6 +43,9 @@ empty disks and unmounted filesystems. Enter on a warning goes to the device.
 
 ## What it changes
 
+Extend, create, snapshot, reduce and remove logical volumes from the F7 menu
+([how](#managing-volumes)).
+
 ### Every command, before it runs
 
 ![A confirmation showing the exact lvextend command, its effect and a warning about the degraded array](docs/screenshots/extend.png)
@@ -68,18 +71,27 @@ regenerates them.</sub>
 
 ## Managing volumes
 
-Root only: a regular user gets no way to change anything. Select a volume, volume group or
-thin pool and press F7.
+You do this inside the app; there is nothing to type at a shell prompt.
 
-| Action | What runs |
-|--------|-----------|
-| Extend | `lvextend --size +N [--resizefs] vg/lv` |
-| Create | `lvcreate`, then `mkfs.ext4` or `mkfs.xfs` if asked; it is not mounted |
-| Snapshot | `lvcreate --snapshot` (a size for ordinary volumes, none for thin ones) |
-| Reduce | `lvreduce --yes --resizefs --size N vg/lv` |
-| Remove | `lvremove --yes vg/lv` |
+1. Start it with `sudo lvm-explorer`.
+2. Select a volume, thin pool, snapshot or volume group in the tree.
+3. Press **F7**, or open the **Volume** menu, and pick an action.
+4. Fill in what it asks for, such as a size or a name.
+5. Read the confirmation and choose **Run**. The app makes the change and reloads the tree.
 
-- The exact commands are shown first, and Enter picks Cancel.
+| Action | Available on | What it does |
+|--------|--------------|--------------|
+| Extend | volume, thin pool, snapshot | Makes it bigger, together with its filesystem |
+| Create volume | volume group, thin pool | Adds a volume, formatted as ext4 or XFS if you like; it is not mounted |
+| Snapshot | volume | Keeps a point-in-time copy |
+| Reduce | volume | Makes it smaller, together with its filesystem |
+| Remove | volume, thin pool, snapshot | Deletes it |
+
+The confirmation lists the LVM commands the app is about to run, so that you can check them
+before anything changes.
+
+- Only root can change anything.
+- Enter on the confirmation picks Cancel.
 - Reduce and Remove also ask you to type the volume name.
 - After you confirm, the storage is read again. If the volume was replaced, resized or
   reformatted meanwhile, or the commands or their effects would differ, nothing runs.
@@ -100,7 +112,8 @@ Refused:
 
 A closed LUKS container, a virtual machine's disk, an inactive volume or one listed in
 `/etc/fstab` can be removed, with a warning that says which it is.
-Partitions, RAID arrays, LUKS containers and volume groups themselves are not changed.
+Partitions, RAID arrays, LUKS containers and volume groups themselves are not changed, and nothing is mounted or added to `/etc/fstab`.
+Use the command line for those.
 
 ## Build
 
