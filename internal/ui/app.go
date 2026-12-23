@@ -18,6 +18,9 @@ type app struct {
 	opts Options
 	wg   sync.WaitGroup
 
+	changes sync.WaitGroup // commands that modify storage
+	busy    string         // the change in flight
+
 	frame *mainFrame
 	menu  *vtui.MenuBar
 	g     glyphs
@@ -106,6 +109,7 @@ func (a *app) collected(snap *model.Snapshot, err error) {
 		}
 	}
 	a.showDetails(true)
+	a.updateMenu()
 	if a.again {
 		a.again = false
 		a.refresh()
@@ -124,6 +128,7 @@ func (a *app) selectedNode() *model.Node {
 func (a *app) syncSelection() {
 	if a.frame.tree.selected().key != a.shown {
 		a.showDetails(false)
+		a.updateMenu()
 	}
 }
 

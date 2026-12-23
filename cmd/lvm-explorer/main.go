@@ -51,10 +51,13 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer, show func
 
 	opts := ui.Options{Version: version, Demo: *demoMode, ASCII: *ascii}
 	if *demoMode {
-		opts.Source = collect.New(demo.System(true), true)
+		opts.Source, opts.Runner = collect.New(demo.System(true), true), demo.Runner{}
 	} else {
 		opts.Root = os.Geteuid() == 0
 		opts.Source = collect.New(system.Host{}, opts.Root)
+		if opts.Root {
+			opts.Runner = system.Host{} // only root may change anything
+		}
 	}
 	if err := show(ctx, opts); err != nil {
 		return report(stderr, 1, "%v", err)

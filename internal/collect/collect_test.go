@@ -196,3 +196,55 @@ func TestMissingToolsBecomeNotes(t *testing.T) {
 		t.Error("without lsblk there is nothing to show")
 	}
 }
+
+func TestHiddenDevices(t *testing.T) {
+	for name, tt := range map[string]struct {
+		d    blockDevice
+		want bool
+	}{
+		"snap":                  {blockDevice{Type: "loop", Size: "4096", FSType: "squashfs"}, true},
+		"image without udev":    {blockDevice{Type: "loop", Size: "4096", RO: "1"}, true},
+		"empty loop":            {blockDevice{Type: "loop", Size: "4096", RO: "0"}, false},
+		"read-only with layers": {blockDevice{Type: "loop", Size: "4096", RO: "1", Children: []blockDevice{{}}}, false},
+		"optical":               {blockDevice{Type: "rom", Size: "4096"}, true},
+		"stopped array":         {blockDevice{Type: "raid1", KName: "md0", Size: "0"}, false},
+		"disk":                  {blockDevice{Type: "disk", KName: "sda", Size: "4096"}, false},
+	} {
+		if got := hidden(tt.d); got != tt.want {
+			t.Errorf("%s: hidden = %v", name, got)
+		}
+	}
+}
+
+func TestFstabNames(t *testing.T) {
+	fstab := `# comment
+/dev/mapper/data-spare /a ext4 defaults 0 0
+/dev/data/spare /b ext4
+UUID=%s /c ext4
+LABEL=secure /d ext4
+`
+	s := collectDemo(t, true)
+	uuid := node(t, s, "lv:data/media").FS.UUID
+	s, err := New(files(map[string]string{"root/etc/fstab": strings.Replace(fstab, "%s", uuid, 1)}), true).Collect(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for id, want := range map[string]string{"lv:data/spare": "/a /b", "lv:data/media": "/c", "blk:secure": "/d", "lv:data/db": ""} {
+		if got := strings.Join(node(t, s, id).Fstab, " "); got != want {
+			t.Errorf("%s: fstab %q, want %q", id, got, want)
+		}
+	}
+}
+
+func TestSignaturesAndMountsAreKept(t *testing.T) {
+	s := &state{mounts: map[string]mount{}}
+	for _, fstype := range []string{"LVM2_member", "crypto_LUKS", "linux_raid_member"} {
+		if member(fstype) != fstype || s.filesystem(&entry{blockDevice: blockDevice{FSType: fstype}}) != nil {
+			t.Errorf("%s is a signature, not a filesystem", fstype)
+		}
+	}
+	fs := s.filesystem(&entry{blockDevice: blockDevice{Mountpoints: []string{"/mnt/x"}}})
+	if fs == nil || !fs.Mounted {
+		t.Errorf("a mount of unknown type must count: %+v", fs)
+	}
+}

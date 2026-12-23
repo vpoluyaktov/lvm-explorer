@@ -20,6 +20,7 @@ Terminal storage and LVM explorer for headless Linux servers. Conventions follow
 | `internal/collect` | turns tool output into a `model.Snapshot` |
 | `internal/model` | the storage graph and text cleaning |
 | `internal/diagnose` | warnings from a snapshot |
+| `internal/manage` | safety rules: a snapshot and a request become commands, or a refusal |
 | `internal/demo` | captured fixtures behind `--demo` and the tests |
 | `internal/explain` | `Explainer` interface only |
 | `internal/ui` | vtui front end; with `cmd`, the only importer of vtui |
@@ -46,6 +47,20 @@ The stack is not a tree: arrays and volume groups have several parents. `Snapsho
 holds each node once, linked both ways. Block devices hang under what `lsblk` puts them
 on; volumes hang under their volume group, thin pool or snapshot origin. The UI expands a
 node at its first parent and shows references under the others.
+
+## Changes
+
+- `manage.Make` is pure, so every refusal is unit tested. It returns argument vectors.
+- Read-only is structural: without root the UI holds no `Runner`.
+- After confirmation the UI collects again, plans again and compares the volume (UUID, size,
+  filesystem), commands, effects and warnings. Different plan: nothing runs.
+- On-disk signatures (`Node.Member`) are kept although no filesystem is shown for them:
+  `pvs` does not list physical volumes on logical volumes by default.
+- `system.Host.Change` has no timeout, starts a new session and writes output to a file,
+  so neither a hangup nor the program ending kills a resize.
+- Names are checked against LVM's character set and may not start with `-`.
+- `lvremove` and `lvreduce` get `--yes` because their prompts have no terminal to answer
+  them; LVM itself still refuses a volume that is in use.
 
 ## UI rules
 

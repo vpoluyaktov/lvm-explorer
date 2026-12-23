@@ -109,11 +109,13 @@ type PV struct {
 type VG struct {
 	Size, Free, ExtentSize uint64
 	PVs, LVs, MissingPVs   int
+	UUID                   string
 }
 
 // LV is a logical volume of any sort.
 type LV struct {
 	VG, Name, Origin, Pool, Attr, Segment string
+	UUID                                  string
 	Active                                bool
 	HasData, HasMetadata                  bool
 	DataPercent, MetadataPercent          float64
@@ -138,6 +140,14 @@ type Node struct {
 
 	// Usage drives the bar; nil when there is nothing to measure.
 	Usage *Usage
+	// Member is the signature that says another layer's data is on this
+	// device: LVM2_member, linux_raid_member or crypto_LUKS. It is kept even
+	// when nothing is using the device at the moment.
+	Member string
+	// Partitioned reports a partition table, as on a virtual machine's disk.
+	Partitioned bool
+	// Fstab lists where /etc/fstab would mount this.
+	Fstab []string
 	// Hidden lists what could not be read without root.
 	Hidden []string
 

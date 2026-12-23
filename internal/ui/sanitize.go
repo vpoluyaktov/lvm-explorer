@@ -9,6 +9,11 @@ import (
 // sanitize makes one line of untrusted device strings safe to draw.
 func sanitize(s string) string { return model.Clean(s) }
 
+// escapeHotkey protects text shown by vtui widgets that treat '&' as a hotkey marker.
+func escapeHotkey(s string) string {
+	return strings.ReplaceAll(sanitize(s), "&", "&&")
+}
+
 // sanitizeKeepingIndent is sanitize for text whose leading blanks matter.
 func sanitizeKeepingIndent(s string) string {
 	trimmed := strings.TrimLeft(s, " \t")

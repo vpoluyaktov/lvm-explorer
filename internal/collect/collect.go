@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io/fs"
 	"strings"
 	"sync"
 	"time"
@@ -114,6 +115,7 @@ func (c *Collector) Collect(ctx context.Context) (*model.Snapshot, error) {
 	}
 	c.addRAID(s)
 	link(s)
+	c.readFstab(s)
 	c.addSMART(ctx, s)
 	measure(s)
 	diagnose.Run(s.snap)
@@ -194,7 +196,10 @@ func hidden(d blockDevice) bool {
 	case d.Type == "rom" || strings.HasPrefix(d.KName, "fd"):
 		return true
 	case d.Type == "loop":
-		return d.Size.uint() == 0 || d.FSType == "squashfs" || d.FSType == "erofs"
+		// Without udev (in a container) lsblk cannot name an image's type, so
+		// a read-only loop device with nothing on or above it counts too.
+		unused := d.RO == "1" && d.FSType == "" && len(d.Children) == 0 && strings.Join(d.Mountpoints, "") == ""
+		return d.Size.uint() == 0 || d.FSType == "squashfs" || d.FSType == "erofs" || unused
 	}
 	return d.Size.uint() == 0 && !strings.HasPrefix(d.KName, "md")
 }
@@ -258,11 +263,21 @@ func kindOf(d blockDevice) model.Kind {
 	return model.KindOther
 }
 
+// member is fstype when it marks another layer's data rather than a filesystem.
+func member(fstype string) string {
+	switch fstype {
+	case "LVM2_member", "linux_raid_member", "crypto_LUKS":
+		return fstype
+	}
+	return ""
+}
+
 // filesystem describes what e holds; nil for nothing and for members of
 // another layer.
 func (s *state) filesystem(e *entry) *model.Filesystem {
-	switch e.FSType {
-	case "", "LVM2_member", "linux_raid_member", "crypto_LUKS":
+	mounted := strings.Join(e.Mountpoints, "") != ""
+	// A mount counts even when the type of what is mounted is unknown.
+	if member(e.FSType) != "" || e.FSType == "" && !mounted {
 		return nil
 	}
 	fs := &model.Filesystem{Type: e.FSType, Label: e.Label, UUID: e.UUID}
@@ -292,6 +307,7 @@ func (c *Collector) addBlockNodes(s *state) {
 		n := &model.Node{
 			ID: id, Kind: kindOf(e.blockDevice), Name: e.Name, Path: e.Path,
 			Size: e.Size.uint(), ReadOnly: e.RO == "1", FS: s.filesystem(e),
+			Member: member(e.FSType), Partitioned: e.PTType != "",
 		}
 		if n.Kind == model.KindDisk || n.Kind == model.KindLoop {
 			n.Disk = &model.Disk{
@@ -327,6 +343,7 @@ func (c *Collector) addLVNodes(s *state) {
 		}
 		if e.uuid.suffix != "tpool" {
 			n.Path, n.Size, n.ReadOnly = e.Path, e.Size.uint(), e.RO == "1"
+			n.Member, n.Partitioned = member(e.FSType), e.PTType != ""
 			if fs := s.filesystem(e); fs != nil {
 				n.FS = fs
 			}
@@ -427,8 +444,8 @@ func hideLVM(s *state) {
 }
 
 const (
-	vgColumns = "vg_name,vg_size,vg_free,vg_extent_size,pv_count,lv_count,vg_missing_pv_count"
-	lvColumns = "lv_name,vg_name,lv_attr,lv_size,origin,pool_lv,data_percent,metadata_percent,segtype,lv_path,lv_active"
+	vgColumns = "vg_uuid,vg_name,vg_size,vg_free,vg_extent_size,pv_count,lv_count,vg_missing_pv_count"
+	lvColumns = "lv_uuid,lv_name,vg_name,lv_attr,lv_size,origin,pool_lv,data_percent,metadata_percent,segtype,lv_path,lv_active"
 	pvColumns = "pv_name,vg_name,pv_size,pv_free,pv_missing"
 )
 
@@ -453,6 +470,7 @@ func (c *Collector) addLVM(ctx context.Context, s *state) {
 		n := s.vgNode(string(r["vg_name"]))
 		n.Size = r["vg_size"].uint()
 		n.VG = &model.VG{
+			UUID: string(r["vg_uuid"]),
 			Size: n.Size, Free: r["vg_free"].uint(), ExtentSize: r["vg_extent_size"].uint(),
 			PVs: int(r["pv_count"].uint()), LVs: int(r["lv_count"].uint()),
 			MissingPVs: int(r["vg_missing_pv_count"].uint()),
@@ -500,7 +518,7 @@ func (s *state) addLV(r map[string]number) {
 	}
 	attr := string(r["lv_attr"])
 	lv := &model.LV{
-		VG: vg, Name: name, Attr: attr, Segment: string(r["segtype"]),
+		VG: vg, Name: name, UUID: string(r["lv_uuid"]), Attr: attr, Segment: string(r["segtype"]),
 		Origin: strings.Trim(string(r["origin"]), "[]"), Pool: strings.Trim(string(r["pool_lv"]), "[]"),
 		Active: r["lv_active"] == "active",
 	}
@@ -518,7 +536,8 @@ func (s *state) addLV(r map[string]number) {
 	case strings.HasPrefix(attr, "s") || strings.HasPrefix(attr, "S"):
 		n.Kind = model.KindSnapshot
 		// The fifth attribute is the state: I invalid, S suspended invalid.
-		lv.Invalid = strings.HasPrefix(attr, "S") || len(attr) > 4 && (attr[4] == 'I' || attr[4] == 'S')
+		// A capital S first only means that it is being merged.
+		lv.Invalid = len(attr) > 4 && (attr[4] == 'I' || attr[4] == 'S')
 	}
 }
 
@@ -538,4 +557,43 @@ func (c *Collector) addRAID(s *state) {
 		}
 		s.snap.Nodes[id].RAID = raid
 	}
+}
+
+// readFstab notes which devices are meant to be mounted at boot.
+func (c *Collector) readFstab(s *state) {
+	data, err := c.sys.ReadFile("/etc/fstab")
+	if err != nil {
+		if !errors.Is(err, fs.ErrNotExist) {
+			s.note("/etc/fstab is unreadable: %v", err)
+		}
+		return
+	}
+	for _, line := range strings.Split(string(data), "\n") {
+		f := strings.Fields(line)
+		if len(f) < 2 || strings.HasPrefix(f[0], "#") {
+			continue
+		}
+		for _, n := range s.snap.Nodes {
+			if names(n, f[0]) {
+				n.Fstab = append(n.Fstab, f[1])
+			}
+		}
+	}
+}
+
+// names reports whether an fstab source means this node.
+func names(n *model.Node, source string) bool {
+	source = strings.Trim(source, `"`)
+	if key, value, ok := strings.Cut(source, "="); ok {
+		value = strings.Trim(value, `"`)
+		return n.FS != nil && (key == "UUID" && value == n.FS.UUID || key == "LABEL" && value == n.FS.Label)
+	}
+	if uuid, ok := strings.CutPrefix(source, "/dev/disk/by-uuid/"); ok {
+		return n.FS != nil && uuid == n.FS.UUID
+	}
+	if n.LV != nil {
+		mapper := strings.ReplaceAll(n.LV.VG, "-", "--") + "-" + strings.ReplaceAll(n.LV.Name, "-", "--")
+		return source == "/dev/"+n.LV.VG+"/"+n.LV.Name || source == "/dev/mapper/"+mapper
+	}
+	return n.Path != "" && source == n.Path
 }

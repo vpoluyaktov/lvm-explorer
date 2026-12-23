@@ -23,9 +23,15 @@ type Source interface {
 	Forget() // drop cached data before an explicit reload
 }
 
+// Runner carries out changes to storage.
+type Runner interface {
+	Change(argv []string) (output string, err error)
+}
+
 // Options configures Run.
 type Options struct {
 	Source    Source
+	Runner    Runner            // nil: read-only
 	Explainer explain.Explainer // nil: no AI menu item
 	Root      bool              // running as root: read-write
 	Demo      bool              // simulated data, shown as such
@@ -73,6 +79,8 @@ func Run(ctx context.Context, opts Options) (err error) {
 	a := newApp(ctx, opts)
 	defer func() {
 		cancel()
+		// A change in flight is waited for however long it takes.
+		a.changes.Wait()
 		a.waitWorkers(time.Second)
 		if a.fatal != nil {
 			err = a.fatal
@@ -80,6 +88,12 @@ func Run(ctx context.Context, opts Options) (err error) {
 	}()
 	a.mount(width, height)
 
+	// Told after the terminal is restored what is still being waited for.
+	defer func() {
+		if a.busy != "" {
+			err = errors.Join(err, fmt.Errorf("quit while running: %s (it was allowed to finish)", a.busy))
+		}
+	}()
 	stop := context.AfterFunc(ctx, func() {
 		vtui.FrameManager.PostTask(a.quit)
 	})
@@ -105,6 +119,15 @@ func (a *app) waitWorkers(limit time.Duration) {
 }
 
 func (a *app) quit() { vtui.FrameManager.Shutdown() }
+
+// requestQuit is quitting by key or menu, which waits for a running change.
+func (a *app) requestQuit() {
+	if a.busy != "" {
+		a.message("Busy", "Still running: "+a.busy+". Quit when it has finished.")
+		return
+	}
+	a.quit()
+}
 
 // fail records the first fatal error and stops the UI.
 func (a *app) fail(err error) {

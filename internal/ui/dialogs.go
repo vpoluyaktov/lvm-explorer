@@ -13,6 +13,7 @@ var helpText = []string{
 	"  Tab          tree, details, warnings",
 	"  Enter        on a warning: go to the device",
 	"  F5           reload, including drive health",
+	"  F7           change the selected volume (root)",
 	"  F9, Alt+key  menu",
 	"  F10, Ctrl+C  quit",
 	"",
@@ -24,6 +25,11 @@ var helpText = []string{
 	"Bars: green, yellow (80%) and red (95%) show space that can",
 	"run out. Cyan shows space that is allocated or partitioned.",
 	"",
+	"Changing volumes (root only):",
+	"  F7 extends, creates, snapshots, shrinks or removes. The",
+	"  exact commands are shown first. Removing and shrinking ask",
+	"  you to type the volume name. Unsafe changes are refused.",
+	"",
 	"Without sudo the program only reads what any user may: volume",
 	"group free space, pool and snapshot usage and drive health",
 	"need root.",
@@ -34,11 +40,12 @@ func (a *app) updateMenu() {
 		return vtui.MenuItem{Text: text, Shortcut: shortcut, OnClick: a.safe(action)}
 	}
 	a.menu.Items = []vtui.MenuBarItem{
-		{Label: "&File", SubItems: []vtui.MenuItem{item("E&xit", "F10", a.quit)}},
+		{Label: "&File", SubItems: []vtui.MenuItem{item("E&xit", "F10", a.requestQuit)}},
 		{Label: "&View", SubItems: []vtui.MenuItem{
 			item("&Reload", "F5", a.reload),
 			item("&Next pane", "Tab", a.frame.switchPane),
 		}},
+		{Label: volumeMenu, SubItems: a.actionItems()},
 		{Label: "&Help", SubItems: []vtui.MenuItem{
 			item("&Keys", "F1", a.showHelp),
 			item("&About", "", a.showAbout),
@@ -88,6 +95,11 @@ func (a *app) showAbout() {
 		d.add(styleText, 0, "All data is made up.")
 	}
 	a.showText("About", d)
+}
+
+func (a *app) message(title, text string) {
+	vtui.ShowMessage(" "+title+" ", escapeHotkey(text), []string{"&Ok"})
+	vtui.FrameManager.Redraw()
 }
 
 // push opens a frame and asks for a redraw: vtui does not draw one that is

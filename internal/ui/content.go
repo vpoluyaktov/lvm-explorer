@@ -60,6 +60,10 @@ var kindNames = map[model.Kind]string{
 	model.KindSnapshot: "Snapshot", model.KindMapper: "Device-mapper device", model.KindOther: "Block device",
 }
 
+var memberNames = map[string]string{
+	"LVM2_member": "an LVM physical volume", "linux_raid_member": "a RAID member", "crypto_LUKS": "a LUKS container",
+}
+
 // describer builds the details of one node, width cells wide.
 type describer struct {
 	document
@@ -101,6 +105,12 @@ func (d *describer) node(n *model.Node) {
 	if n.Usage != nil && n.FS == nil && n.Kind != model.KindThinPool {
 		d.add(styleText, 0, "")
 		d.meter(capital(n.Usage.Meaning), *n.Usage)
+	}
+	if held := memberNames[n.Member]; held != "" && len(n.Children) == 0 {
+		d.add(styleText, 1, "Holds %s that is not in use", held)
+	}
+	if n.Partitioned && n.Disk == nil {
+		d.add(styleText, 1, "Has a partition table")
 	}
 	d.filesystem(n)
 	d.drive(n)
@@ -154,6 +164,12 @@ func (d *describer) filesystem(n *model.Node) {
 func (d *describer) drive(n *model.Node) {
 	disk := n.Disk
 	if disk == nil {
+		return
+	}
+	if n.Kind == model.KindLoop {
+		if disk.PartitionTable != "" {
+			d.partitionMap(n)
+		}
 		return
 	}
 	d.heading("Drive")

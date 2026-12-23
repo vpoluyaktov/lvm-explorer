@@ -36,7 +36,8 @@ func TestRun(t *testing.T) {
 			status := run(t.Context(), tt.args, &out, &out, func(_ context.Context, o ui.Options) error {
 				shown = true
 				if o.Demo != tt.demo || o.Source == nil || (o.Demo && o.Root) ||
-					o.Root != (!o.Demo && os.Geteuid() == 0) {
+					o.Root != (!o.Demo && os.Geteuid() == 0) ||
+					(o.Runner != nil) != (o.Demo || os.Geteuid() == 0) {
 					t.Errorf("options = %+v", o)
 				}
 				return tt.uiErr

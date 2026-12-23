@@ -149,7 +149,7 @@ func (a *app) mode() (string, lineStyle) {
 	switch {
 	case a.opts.Demo:
 		return "DEMO: READ-WRITE", styleWarning
-	case a.opts.Root:
+	case a.opts.Root && a.opts.Runner != nil:
 		return "ROOT: READ-WRITE", styleError
 	}
 	return "READ-ONLY (run with sudo)", styleWarning
@@ -174,6 +174,9 @@ func (a *app) status() (string, lineStyle) {
 		}
 		parts = append(parts, fmt.Sprintf("%d critical, %d %s", count[model.Critical], count[model.Warning], warnings))
 		parts = append(parts, s.Notes...)
+	}
+	if a.busy != "" {
+		parts, style = append([]string{"RUNNING: " + a.busy}, parts...), styleWarning
 	}
 	return sanitize(strings.Join(parts, " | ")), style
 }
@@ -222,7 +225,7 @@ func (f *mainFrame) ProcessKey(e *vtinput.InputEvent) (handled bool) {
 		return true
 	}
 	if ctrlPressed(e) && e.VirtualKeyCode == vtinput.VK_C {
-		f.app.quit()
+		f.app.requestQuit()
 		return true
 	}
 	// Leave F9 and Alt+letter to vtui, which opens the menu bar with them.
@@ -234,10 +237,12 @@ func (f *mainFrame) ProcessKey(e *vtinput.InputEvent) (handled bool) {
 		f.app.showHelp()
 	case vtinput.VK_F5:
 		f.app.reload()
+	case vtinput.VK_F7:
+		f.app.openActions()
 	case vtinput.VK_F9:
 		return false
 	case vtinput.VK_F10:
-		f.app.quit()
+		f.app.requestQuit()
 	case vtinput.VK_TAB:
 		if e.ControlKeyState&vtinput.ShiftPressed != 0 {
 			f.previousPane()
@@ -307,7 +312,7 @@ func (f *mainFrame) GetType() vtui.FrameType { return vtui.TypeUser }
 
 func (f *mainFrame) HandleCommand(cmd int, _ any) bool {
 	if cmd == vtui.CmQuit {
-		f.app.quit()
+		f.app.requestQuit()
 		return true
 	}
 	return false
@@ -319,7 +324,7 @@ func (f *mainFrame) Valid(int) bool { return true }
 
 func (f *mainFrame) GetKeyLabels() *vtui.KeySet {
 	// Slots are width/12 cells, so at 80 columns a label has four.
-	return &vtui.KeySet{Normal: vtui.KeyBarLabels{0: "Help", 4: "Scan", 8: "Menu", 9: "Quit"}}
+	return &vtui.KeySet{Normal: vtui.KeyBarLabels{0: "Help", 4: "Scan", 6: "Act", 8: "Menu", 9: "Quit"}}
 }
 
 // mount builds the frames and global bars on an initialised FrameManager.

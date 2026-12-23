@@ -24,3 +24,11 @@ func System(root bool) system.Files {
 	}
 	return system.Files{FS: sub}
 }
+
+// Runner pretends to make changes. The demo data stays as it is.
+type Runner struct{}
+
+// Change runs nothing.
+func (Runner) Change([]string) (string, error) {
+	return "Demo: nothing was run, and the data does not change.", nil
+}
